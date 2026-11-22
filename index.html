@@ -98,26 +98,31 @@
       </div>
 
       <div class="entry">
-        <div class="title">Goal-Conditioned Contrastive Reinforcement Learning in Discrete Action Spaces</div>
-        <div class="authors">Research Assistant · advised by <a href="https://kellenkanarios.com/index/">Kellen Kanarios</a> · Jan 2026 – Present</div>
+        <div class="title">Goal Representations for Multi-Satisfier Goals in Goal-Conditioned RL</div>
+        <div class="authors">with <a href="https://kellenkanarios.com/index/">Kellen Kanarios</a> (PhD student, Lei Ying Lab), University of Michigan · Jan 2026 – present</div>
         <p class="desc">
-          Extending a JAX contrastive RL implementation written by Kellen
-          Kanarios to discrete control, where the critic is learned by classification against in-batch
-          negatives rather than by bootstrapped TD updates. I build grid-world
-          benchmarks that each isolate one hypothesis about what the contrastive
-          objective can represent. The central finding is that goal-conditioned
-          critics stop discriminating between actions when a goal admits more
-          than one satisfying state: success and a direct probe of the critic
-          ("critic lift") fall with the number of satisfiers rather than with
-          task difficulty. The effect replicates as a dose-response in a second
-          environment, is isolated by a control that changes only the goal's
-          form, and also appears in a matched Double-DQN baseline — so it is a
-          property of goal-conditioned value learning, not of the contrastive
-          objective alone. Getting there meant correcting ourselves: an earlier
-          sharp collapse was an artifact of the InfoNCE direction, and re-running
-          everything on the corrected configuration withdrew three claims while
-          the underlying effect held. We are working out how best to write this up.
+          Many useful goals can be satisfied by more than one state ("have a
+          piece of wood" is satisfied at every wood tile). I study how
+          goal-conditioned contrastive RL (CRL) behaves in this setting,
+          motivated by a recent ICML 2026 paper arguing that CRL cannot
+          natively handle abstract goals. I built grid-world benchmarks
+          (foraging, key-door, and a multi-resource task) in which the number
+          of goal-satisfying states is the controlled variable, with matched
+          clutter, random-policy floors and multi-seed evaluation, and compared
+          CRL with a goal-conditioned DQN baseline.
         </p>
+        <ul class="desc">
+          <li>A second satisfying state hurts an aliased count goal but not a
+            positional goal that names one state, for both CRL and DQN.</li>
+          <li>On key-door prerequisite chains, CRL degrades sharply at three
+            doors while a tuned DQN does not; a resampling intervention shows
+            this is not explained by how often the goal appears in training.</li>
+          <li>In pre-registered ablations, the decisive design choice was to stop
+            giving the actor a target once the commanded goal has been
+            achieved. With that change, a satisfier set learned from the
+            agent's own success events matches an oracle set.</li>
+        </ul>
+        <p class="desc">A write-up is in preparation.</p>
         <div class="meta-links">
           <a class="internal" href="research/contrastive-rl.html">project notes</a>
         </div>
